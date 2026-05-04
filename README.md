@@ -52,7 +52,7 @@ git --version
 > **Screenshot 1:** Take a screenshot of your terminal showing both version
 > checks and insert it here.
 >
-> `[insert screenshot]`<img width="822" height="230" alt="1" src="https://github.com/user-attachments/assets/db0df845-deec-4213-a684-a2b59e1d7eeb" />
+> `[insert screenshot]`<img width="822" height="230" alt="1" src="https://github.com/user-attachments/assets/db0df845-deec-4213-a684-a2b59e1d7eeb" /> 
 
 
 ---
@@ -174,7 +174,7 @@ Complete the sketch for all six relations (`author`, `book`, `writes`, `copy`,
 > **Question 1.1:** In the ER diagram `Author` and `Book` are connected by an
 > N:M relationship. Why does this require a dedicated join relation in the
 > relational model? What would go wrong if you stored multiple author IDs in a
-> single column of `book`?
+> single column of `book`?.
 >
 > *Your answer:*Eine N:M-Beziehung benötigt eine eigene Tabelle (Join-Tabelle),
 > weil man mehrere Autoren nicht in einer einzigen Spalte des Buches speichern kann (das würde die 1. Normalform verletzen).
@@ -183,12 +183,12 @@ Complete the sketch for all six relations (`author`, `book`, `writes`, `copy`,
 > **Question 1.2:** `loan_id` is a surrogate key even though a loan might seem
 > to be uniquely identified by `(member_no, copy_no, loan_date)`. Name one
 > realistic scenario in which that composite key would fail to be a candidate
-> key.
+> key..
 >
 > *Your answer:*Ein Mitglied kann dasselbe Exemplar mehrmals zu unterschiedlichen Zeiten ausleihen.
 > Wenn das Rückgabedatum NULL ist (aktuelle Ausleihe), kann man nicht unterscheiden, welche Ausleihe aktiv ist.
-> Außerdem könnte ein Mitglied am selben Tag zurückgeben und erneut ausleihen.
-
+> Außerdem könnte ein Mitglied am selben Tag zurückgeben und erneut ausleihen..
+.
 ---
 
 ## 2 – Write the DDL
@@ -296,7 +296,7 @@ sqlite3 library.db < schema.sql
 > You should see: `author  book  copy  loan  member  writes`
 
 > **Screenshot 2:** Take a screenshot of the terminal showing the `.tables`
-> output and insert it here.
+> output and insert it here
 >
 > `[insert screenshot]`<img width="946" height="103" alt="2" src="https://github.com/user-attachments/assets/247c651f-41b6-4ee5-8267-dcf9ff31db14" />
 
@@ -361,7 +361,7 @@ primary key. Using the vocabulary from Lecture 03, what kind of key is it?
 > *Your answer:*Es ist ein Kandidatenschlüssel (candidate key).
 > Es erfüllt die Bedingungen: UNIQUE und implizit NOT NULL (da E-Mail Pflicht ist).
 
-**Question 2.3:** SQLite does not enforce `CHECK` or `FOREIGN KEY` constraints
+**Question 2.3:* SQLite does not enforce `CHECK` or `FOREIGN KEY` constraints
 by default. Run the following and observe what happens:
 >
 > ```sql
@@ -625,7 +625,7 @@ DELETE FROM member WHERE member_no = 102;
 > **Question 5.2:** Change the scenario: suppose you declare
 > `ON DELETE CASCADE` on `loan.member_no` instead of `RESTRICT`. Run the same
 > `DELETE`. What happens to Schneider's loan row? Is this behaviour desirable
-> for a library system? Justify your answer.
+> for a library system? Justify your answer. 
 >
 > *Your answer:*Mit ON DELETE CASCADE würde auch Schneiders Ausleihe gelöscht werden.
 > Das ist für ein Bibliothekssystem nicht wünschenswert, weil man sonst den Verlauf verliert,
@@ -642,7 +642,7 @@ INSERT INTO writes VALUES (1, '978-0-201-96426-4');
 
 > **Question 5.3:** The composite key `(author_id, isbn)` is a *candidate key*
 > here – but also a *primary key*. Can a relation have two candidate keys? Give
-> an example from the library schema.
+> an example from the library schema. 
 >
 > *Your answer:*Ja, eine Relation kann mehrere Kandidatenschlüssel haben.
 > Im Bibliotheksschema ist email in der Tabelle "member" ein Kandidatenschlüssel (UNIQUE + NOT NULL), während member_no der Primärschlüssel ist.
@@ -751,7 +751,7 @@ If you have not used `scp` before, work through this exercise first:
 > **Screenshot 3:** Take a screenshot of `schema.svg` showing all six entities
 > and all five relationships, and insert it here.
 >
-> `[insert screenshot]`<img width="736" height="696" alt="3" src="https://github.com/user-attachments/assets/0219fe59-de2f-4d13-80c8-109453e487c6" />
+> ` [insert screenshot]`<img width="736" height="696" alt="3" src="https://github.com/user-attachments/assets/0219fe59-de2f-4d13-80c8-109453e487c6" />
 
 
 Add `schema.svg` to `.gitignore` (it is generated, not authored):
@@ -794,7 +794,7 @@ application.
 Look at Task 4d. The algebra expression chains four relations with three
 joins. SQL does not prescribe an execution order; the query optimizer may
 reorder these joins freely. Under what condition would reordering a join change
-the *result* of a query? Under what condition is it always safe?
+the *result* of a query? Under what condition is it always safe? 
 
 > *Your answer:*Das Ergebnis ändert sich, wenn die Join-Prädikate nicht kommutativ sind oder NULL-Werte vorkommen.
 > Sicher ist es immer bei INNER JOINs, bei denen nur Gleichheitsvergleiche verwendet werden.
@@ -803,7 +803,7 @@ the *result* of a query? Under what condition is it always safe?
 `return_date` is `NULL` for an open loan. `NULL` in SQL does not mean zero or
 false – it means *unknown*. Consider the query `WHERE return_date = NULL`.
 Will it return the open loans? Explain why or why not and write the correct
-form.
+form. 
 
 > *Your answer:*WHERE return_date = NULL liefert nichts, weil NULL nichts gleicht – nicht einmal sich selbst.
 > Die korrekte Schreibweise ist: WHERE return_date IS NULL.
@@ -812,7 +812,7 @@ form.
 `book` uses `isbn` as its natural primary key; all other entities use surrogate
 integer keys. Suppose the library occasionally receives books without an ISBN
 (unpublished manuscripts, internal reports). How would this affect the `isbn`
-primary key? What design change would you make?
+primary key? What design change would you make? 
 
 > *Your answer:*Ein Buch ohne ISBN könnte keinen Primärschlüssel haben.
 > Man sollte entweder einen Surrogatschlüssel (generierte ISBN wie 'NO-ISBN-xxx') verwenden oder den natürlichen Schlüssel ISBN durch einen Surrogatschlüssel INTEGER PRIMARY KEY ersetzen und ISBN zu einem einfachen, nullable Attribut machen.
@@ -823,7 +823,7 @@ more than once (the copy was returned and then borrowed again). Write the SQL
 query. Now consider: could you express this query purely in the five basic
 operators of the relational algebra (σ, π, ρ, ×, −) without aggregation?
 What does this tell you about the relationship between relational algebra and
-SQL?
+SQL? 
 
 > *Your answer:*SELECT m.member_no, m.full_name, c.copy_no, COUNT(*)
 FROM loan l
@@ -837,7 +837,7 @@ HAVING COUNT(*) > 1;
 > **Screenshot 4:** Take a screenshot of your terminal showing the output of
 > the query from Task 4d (the join across four relations), and insert it here.
 >
-> `[insert screenshot]`<img width="925" height="204" alt="4" src="https://github.com/user-attachments/assets/e6c92259-d01e-441d-877a-b9463cf5597c" />
+> ` [insert screenshot]`<img width="925" height="204" alt="4" src="https://github.com/user-attachments/assets/e6c92259-d01e-441d-877a-b9463cf5597c" />
 
 
 ---
