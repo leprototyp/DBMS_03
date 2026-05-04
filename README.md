@@ -352,6 +352,7 @@ git log --oneline
 `writes`. What does this mean in practice if a librarian wants to delete an
 author who has written at least one book in the catalogue?
 
+
 > *Your answer:*ON DELETE RESTRICT verhindert das Löschen.
 > Der Bibliothekar muss zuerst alle Einträge in der Tabelle "writes" löschen, die diesen Autor referenzieren, bevor der Autor gelöscht werden kann.
 
