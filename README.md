@@ -52,7 +52,8 @@ git --version
 > **Screenshot 1:** Take a screenshot of your terminal showing both version
 > checks and insert it here.
 >
-> `[insert screenshot]`
+> `[insert screenshot]`<img width="822" height="230" alt="1" src="https://github.com/user-attachments/assets/db0df845-deec-4213-a684-a2b59e1d7eeb" />
+
 
 ---
 
@@ -175,14 +176,18 @@ Complete the sketch for all six relations (`author`, `book`, `writes`, `copy`,
 > relational model? What would go wrong if you stored multiple author IDs in a
 > single column of `book`?
 >
-> *Your answer:*
+> *Your answer:*Eine N:M-Beziehung benötigt eine eigene Tabelle (Join-Tabelle),
+> weil man mehrere Autoren nicht in einer einzigen Spalte des Buches speichern kann (das würde die 1. Normalform verletzen).
+> Mehrere IDs in einer Spalte zu speichern würde Abfragen komplex machen und eine korrekte Indizierung unmöglich machen.
 
 > **Question 1.2:** `loan_id` is a surrogate key even though a loan might seem
 > to be uniquely identified by `(member_no, copy_no, loan_date)`. Name one
 > realistic scenario in which that composite key would fail to be a candidate
 > key.
 >
-> *Your answer:*
+> *Your answer:*Ein Mitglied kann dasselbe Exemplar mehrmals zu unterschiedlichen Zeiten ausleihen.
+> Wenn das Rückgabedatum NULL ist (aktuelle Ausleihe), kann man nicht unterscheiden, welche Ausleihe aktiv ist.
+> Außerdem könnte ein Mitglied am selben Tag zurückgeben und erneut ausleihen.
 
 ---
 
@@ -293,7 +298,8 @@ sqlite3 library.db < schema.sql
 > **Screenshot 2:** Take a screenshot of the terminal showing the `.tables`
 > output and insert it here.
 >
-> `[insert screenshot]`
+> `[insert screenshot]`<img width="946" height="103" alt="2" src="https://github.com/user-attachments/assets/247c651f-41b6-4ee5-8267-dcf9ff31db14" />
+
 
 ### Task 2c – Commit
 
@@ -346,12 +352,14 @@ git log --oneline
 `writes`. What does this mean in practice if a librarian wants to delete an
 author who has written at least one book in the catalogue?
 
-> *Your answer:*
+> *Your answer:*ON DELETE RESTRICT verhindert das Löschen.
+> Der Bibliothekar muss zuerst alle Einträge in der Tabelle "writes" löschen, die diesen Autor referenzieren, bevor der Autor gelöscht werden kann.
 
 **Question 2.2:** `email` in `member` is declared `UNIQUE` but is not the
 primary key. Using the vocabulary from Lecture 03, what kind of key is it?
 
-> *Your answer:*
+> *Your answer:*Es ist ein Kandidatenschlüssel (candidate key).
+> Es erfüllt die Bedingungen: UNIQUE und implizit NOT NULL (da E-Mail Pflicht ist).
 
 **Question 2.3:** SQLite does not enforce `CHECK` or `FOREIGN KEY` constraints
 by default. Run the following and observe what happens:
@@ -374,7 +382,8 @@ by default. Run the following and observe what happens:
 > the difference between a constraint declared in DDL and one actually enforced
 > at runtime?
 
-> *Your answer:*
+> *Your answer:*Der erste INSERT funktioniert, weil PRAGMA foreign_keys = OFF die Constraints deaktiviert.
+> Der zweite schlägt mit "FOREIGN KEY constraint failed" fehl, weil die Constraints aktiviert sind. Das zeigt: Ein in DDL deklariertes Constraint wird nur wirksam, wenn das DBMS es tatsächlich durchsetzt.
 
 ---
 
@@ -551,7 +560,9 @@ not in a `WHERE` clause. What would happen to Koch's row if you moved this
 condition into `WHERE return_date IS NULL`? Why? Refer to the formal definition
 of the outer join from Lecture 03.
 
-> *Your answer:*
+> *Your answer:*Koch (mit 0 Ausleihen) würde verschwinden, weil WHERE return_date IS NULL auch die Zeilen filtert,
+> in denen return_date im Ergebnis des LEFT JOIN NULL ist. Dadurch wird der LEFT JOIN stillschweigend in einen INNER JOIN umgewandelt.
+> Die Bedingung muss im ON bleiben, um Mitglieder ohne Ausleihen zu behalten.
 
 ### Task 4f – Set Difference
 
@@ -599,7 +610,8 @@ VALUES (999, 1, '2026-05-01');
 > **Question 5.1:** Which specific constraint fired? Name the table and the
 > foreign key column involved.
 >
-> *Your answer:*
+> *Your answer:*Die spezifische Constraint, die ausgelöst wurde, ist der FOREIGN KEY constraint auf der Tabelle "loan",
+> genauer auf der Spalte member_no, die auf member(member_no) verweist. Mitglied 999 existiert nicht.
 
 ### Task 5b – Delete a member with active loans
 
@@ -615,7 +627,10 @@ DELETE FROM member WHERE member_no = 102;
 > `DELETE`. What happens to Schneider's loan row? Is this behaviour desirable
 > for a library system? Justify your answer.
 >
-> *Your answer:*
+> *Your answer:*Mit ON DELETE CASCADE würde auch Schneiders Ausleihe gelöscht werden.
+> Das ist für ein Bibliothekssystem nicht wünschenswert, weil man sonst den Verlauf verliert,
+> dass Schneider das Buch jemals ausgeliehen hatte. Außerdem wäre nicht mehr nachvollziehbar, wer ein Buch hat,
+> wenn es noch nicht zurückgegeben wurde. RESTRICT ist hier die richtige Wahl.
 
 ### Task 5c – Verify the composite primary key of `writes`
 
@@ -629,7 +644,9 @@ INSERT INTO writes VALUES (1, '978-0-201-96426-4');
 > here – but also a *primary key*. Can a relation have two candidate keys? Give
 > an example from the library schema.
 >
-> *Your answer:*
+> *Your answer:*Ja, eine Relation kann mehrere Kandidatenschlüssel haben.
+> Im Bibliotheksschema ist email in der Tabelle "member" ein Kandidatenschlüssel (UNIQUE + NOT NULL), während member_no der Primärschlüssel ist.
+>  Ein weiteres Beispiel: (loan_id) und (member_no, copy_no, loan_date) wären beides Kandidatenschlüssel für "loan", wenn die Kombination eindeutig ist.
 
 ---
 
@@ -734,7 +751,8 @@ If you have not used `scp` before, work through this exercise first:
 > **Screenshot 3:** Take a screenshot of `schema.svg` showing all six entities
 > and all five relationships, and insert it here.
 >
-> `[insert screenshot]`
+> `[insert screenshot]`<img width="736" height="696" alt="3" src="https://github.com/user-attachments/assets/0219fe59-de2f-4d13-80c8-109453e487c6" />
+
 
 Add `schema.svg` to `.gitignore` (it is generated, not authored):
 
@@ -778,7 +796,8 @@ joins. SQL does not prescribe an execution order; the query optimizer may
 reorder these joins freely. Under what condition would reordering a join change
 the *result* of a query? Under what condition is it always safe?
 
-> *Your answer:*
+> *Your answer:*Das Ergebnis ändert sich, wenn die Join-Prädikate nicht kommutativ sind oder NULL-Werte vorkommen.
+> Sicher ist es immer bei INNER JOINs, bei denen nur Gleichheitsvergleiche verwendet werden.
 
 **Question B – NULL semantics:**  
 `return_date` is `NULL` for an open loan. `NULL` in SQL does not mean zero or
@@ -786,7 +805,8 @@ false – it means *unknown*. Consider the query `WHERE return_date = NULL`.
 Will it return the open loans? Explain why or why not and write the correct
 form.
 
-> *Your answer:*
+> *Your answer:*WHERE return_date = NULL liefert nichts, weil NULL nichts gleicht – nicht einmal sich selbst.
+> Die korrekte Schreibweise ist: WHERE return_date IS NULL.
 
 **Question C – Surrogate vs. natural key:**  
 `book` uses `isbn` as its natural primary key; all other entities use surrogate
@@ -794,7 +814,8 @@ integer keys. Suppose the library occasionally receives books without an ISBN
 (unpublished manuscripts, internal reports). How would this affect the `isbn`
 primary key? What design change would you make?
 
-> *Your answer:*
+> *Your answer:*Ein Buch ohne ISBN könnte keinen Primärschlüssel haben.
+> Man sollte entweder einen Surrogatschlüssel (generierte ISBN wie 'NO-ISBN-xxx') verwenden oder den natürlichen Schlüssel ISBN durch einen Surrogatschlüssel INTEGER PRIMARY KEY ersetzen und ISBN zu einem einfachen, nullable Attribut machen.
 
 **Question D – Relational algebra limitations:**  
 Suppose the library wants to find all members who have borrowed the same copy
@@ -804,12 +825,20 @@ operators of the relational algebra (σ, π, ρ, ×, −) without aggregation?
 What does this tell you about the relationship between relational algebra and
 SQL?
 
-> *Your answer:*
+> *Your answer:*SELECT m.member_no, m.full_name, c.copy_no, COUNT(*)
+FROM loan l
+JOIN member m ON l.member_no = m.member_no
+JOIN copy c ON l.copy_no = c.copy_no
+GROUP BY m.member_no, m.full_name, c.copy_no
+HAVING COUNT(*) > 1;
+> Ohne Aggregation ist das unmöglich, weil man zählen muss. Die reine relationale Algebra hat keinen Aggregationsoperator.
+> SQL ist ausdrucksstärker als die reine relationale Algebra.
 
 > **Screenshot 4:** Take a screenshot of your terminal showing the output of
 > the query from Task 4d (the join across four relations), and insert it here.
 >
-> `[insert screenshot]`
+> `[insert screenshot]`<img width="925" height="204" alt="4" src="https://github.com/user-attachments/assets/e6c92259-d01e-441d-877a-b9463cf5597c" />
+
 
 ---
 
